@@ -4,6 +4,7 @@
 
 #### PYINSTALLER COMMAND: conda run pyinstaller -F -n reformatter --add-binary ".\dcm2niix.exe;." --add-data ".\mri_icon.ico;." -i ".\mri_icon.ico" --hidden-import openpyxl.cell._writer reformatBIDSsubprocess.py
 
+
 import gzip
 import sys
 import math
@@ -20,17 +21,17 @@ def quit():
     sys.exit()
 
 def format_measurement_name(folder: str, ses_id: str, sub_id: str):
-    if folder.startswith("cookie_AP"):
+    if folder.startswith("cookie_fMRI_AP"):
         return sub_id + "_" + ses_id + "_task_cookie_bold_AP"
-    elif folder.startswith("cookie_PA"):
+    elif folder.startswith("cookie_fMRI_PA"):
         return sub_id + "_" + ses_id + "_task_cookie_bold_PA"
-    elif folder.startswith("fluency_AP-2"):
+    elif folder.startswith("fluency_fMRI_AP-2"):
         return sub_id + "_" + ses_id + "_task_fluency_bold_AP-2"
-    elif folder.startswith("fluency_AP"):
+    elif folder.startswith("fluency_fMRI_AP"):
         return sub_id + "_" + ses_id + "_task_fluency_bold_AP"
-    elif folder.startswith("fluency_PA"):
+    elif folder.startswith("fluency_fMRI_PA"):
         return sub_id + "_" + ses_id + "_task_fluency_bold_PA"
-    elif folder.startswith("naming_AP"):
+    elif folder.startswith("naming_fMRI_AP"):
         return sub_id + "_" + ses_id + "_task_naming_bold_AP"
     elif folder.startswith("naming_PA"):
         return sub_id + "_" + ses_id + "_task_naming_bold_PA"
@@ -45,25 +46,27 @@ def format_measurement_name(folder: str, ses_id: str, sub_id: str):
 
 def format_measurement_folder(old_name: str):
     if old_name == "MR fMRI_siemens_Cookie_AP":
-        return "cookie_AP"
+        return "cookie_fMRI_AP"
     elif old_name == "MR fMRI_siemens_Cookie_PA":
-        return "cookie_PA"
+        return "cookie_fMRI_PA"
     elif old_name == "MR fMRI_siemens_Fluen_AP":
-        return "fluency_AP"
+        return "fluency_fMRI_AP"
     elif old_name == "MR fMRI_siemens_Fluen_AP-2":
-        return "fluency_AP-2"
+        return "fluency_fMRI_AP-2"
     elif old_name == "MR fMRI_siemens_Fluen_PA":
-        return "fluency_PA"
+        return "fluency_fMRI_PA"
     elif old_name == "MR fMRI_siemens_PicName_AP":
-        return "naming_AP"
+        return "naming_fMRI_AP"
     elif old_name == "MR fMRI_siemens_PicName_PA":
-        return "naming_PA"
+        return "naming_fMRI_PA"
     elif old_name == "MR rsfMRI_siemens_AP":
-        return "rest_AP"
+        return "rest_fMRI_AP"
     elif old_name == "MR rsfMRI_siemens_PA":
-        return "rest_PA"
+        return "rest_fMRI_PA"
     elif old_name == "MR t1_mprage_0.8mm":
-        return "structural"
+        return "T1w"
+    elif old_name == "MR t2_...": # FIXME
+        return "T2w"
     else:
         return old_name.split(" ")[1]
 
@@ -101,6 +104,10 @@ def find_next_bids(last_highest_bids: str):
 # TODO: write case study!
 # TODO: error check when entry field is used.
 # DONE: allow resizing (so entry field resizes with it!)
+
+## TODO: fix folder structure. ses-PXXX -> struc, func, misc -> jsons and niftis
+## TODO: work out how to sync multiple Psessions per subject.
+## TODO: fix t1 file names
 
 #####
 #  get situated in our directory and set up metadata
